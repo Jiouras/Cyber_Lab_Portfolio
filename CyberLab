@@ -1,0 +1,9 @@
+# Cyber Lab Portfolio
+
+## Lab Inventory – Week 1 Day 1
+- Host: HP EliteBook G8 (i7 11th Gen, 16GB RAM)
+- Hypervisor: VMware Workstation Pro 17
+- VM: Kali Linux 2024.3 (4GB RAM, 2 vCPU, 40GB disk)
+- Network: NAT (10.0.2.x)
+- Snapshot: “Fresh Install – Day 1”
+- Next planned VM: Ubuntu Server (for SIEM)
