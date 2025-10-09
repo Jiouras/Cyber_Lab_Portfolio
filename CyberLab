@@ -7,3 +7,19 @@
 - Network: NAT (10.0.2.x)
 - Snapshot: “Fresh Install – Day 1”
 - Next planned VM: Ubuntu Server (for SIEM)
+
+
+---
+
+## Week 1 – Day 2 Update
+### Ubuntu Server Installation Summary
+- OS: Ubuntu Server 24.04.3 LTS (64-bit)
+- Role: Target / Log Server (for SIEM and Incident Response labs)
+- Resources: 2 vCPU, 4 GB RAM, 60 GB Disk
+- Network Mode: NAT (Internal Virtual Network)
+- Installed Components:
+  - OpenSSH Server (for remote access)
+  - Latest system updates applied
+- Hostname: ubuntu-lab
+- Snapshot: “Fresh Install – Day 2”
+- Next Step: Verify connectivity between Kali ↔ Ubuntu (ping and SSH)
