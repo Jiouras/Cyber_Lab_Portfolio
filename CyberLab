@@ -44,3 +44,17 @@ Once the service restarted, I could see real-time system and cron events coming 
 I also used the `logger` command to generate a custom message and confirmed it appeared inside Splunk’s Search & Reporting app.  
 This means data is flowing end-to-end — from the operating system logs into Splunk where it can be searched and visualised.  
 Next, I’ll start building saved searches and simple alerts for things like multiple failed SSH logins.
+
+---
+
+## Week 2 – Day 2  
+### Validating SSH Brute-Force Alert in Splunk
+**What I did:**  
+I used Kali to attempt multiple SSH logins with wrong passwords against the Ubuntu server, creating genuine auth log events.
+**What I observed:**  
+- Splunk captured each `Failed password` and `Invalid user` line with timestamps and the originating IP.  
+- My existing alert “Multiple Failed SSH Logins – Ubuntu” triggered as expected.
+**Result:**  
+This confirmed end-to-end detection — from event generation → log ingestion → alerting.
+**Next step:**  
+Build a Splunk dashboard summarising login trends, volume of failed vs successful attempts, and alert history.
