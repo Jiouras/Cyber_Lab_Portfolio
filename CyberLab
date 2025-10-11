@@ -23,3 +23,24 @@
 - Hostname: ubuntu-lab
 - Snapshot: “Fresh Install – Day 2”
 - Next Step: Verify connectivity between Kali ↔ Ubuntu (ping and SSH)
+
+
+---
+
+## Week 1 – Day 3
+### Network Connectivity Test
+I set up a Host-Only network in VirtualBox so both Kali and Ubuntu could talk to each other while still keeping NAT for internet access.  
+After booting both machines, I ran `ping` from Kali to Ubuntu and got 4 replies with 0 % packet loss, confirming they were on the same subnet.  
+Next, I tested SSH access from Kali using `ssh labuser@<ubuntu-ip>` and was able to log in successfully.  
+This confirmed that the internal lab network is working and ready for log collection in later exercises.
+
+---
+
+## Week 2 – Day 1
+### Splunk SIEM Setup and Log Ingestion
+Today I installed **Splunk Enterprise** on the Ubuntu server to act as my SIEM platform.  
+I started the Splunk service, logged in from Kali through the web interface on port 8000, and set up data inputs for `/var/log/syslog` and `/var/log/auth.log`.  
+Once the service restarted, I could see real-time system and cron events coming through.  
+I also used the `logger` command to generate a custom message and confirmed it appeared inside Splunk’s Search & Reporting app.  
+This means data is flowing end-to-end — from the operating system logs into Splunk where it can be searched and visualised.  
+Next, I’ll start building saved searches and simple alerts for things like multiple failed SSH logins.
