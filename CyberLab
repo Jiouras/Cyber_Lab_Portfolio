@@ -58,3 +58,21 @@ I used Kali to attempt multiple SSH logins with wrong passwords against the Ubun
 This confirmed end-to-end detection — from event generation → log ingestion → alerting.
 **Next step:**  
 Build a Splunk dashboard summarising login trends, volume of failed vs successful attempts, and alert history.
+
+
+---
+
+## Week 2 – Day 3  
+### Building a Security Overview Dashboard in Splunk
+
+Today I designed my first security dashboard in Splunk to visualise SSH login activity from my lab environment.  
+The goal was to make it easier to monitor attack patterns and identify suspicious behaviour at a glance.
+
+I started by creating a new dashboard called **Security Overview** and added three key panels:
+- **Failed SSH Logins Over Time** – a line chart showing spikes of failed logins whenever I intentionally mistyped passwords from Kali.  
+- **Failed SSH Logins by Source IP** – a bar chart displaying where the login attempts originated, clearly showing the Kali machine’s IP as the attacker.  
+- **Failed SSH Logins by Username** – a pie chart highlighting which accounts were targeted the most during the simulated attacks.
+
+Together, these panels form a simple but realistic SOC-style view of authentication activity.  
+It was interesting to see how quickly Splunk visualises raw log data once it’s structured properly.  
+Next, I plan to expand this dashboard by adding successful login tracking, system alerts, and correlation panels for different event types.
