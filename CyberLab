@@ -76,3 +76,22 @@ I started by creating a new dashboard called **Security Overview** and added thr
 Together, these panels form a simple but realistic SOC-style view of authentication activity.  
 It was interesting to see how quickly Splunk visualises raw log data once it’s structured properly.  
 Next, I plan to expand this dashboard by adding successful login tracking, system alerts, and correlation panels for different event types.
+
+
+---
+
+## Week 3 – Day 1  
+### Investigating an SSH Brute-Force Incident (Incident Response Lab)
+
+This week I focused on simulating and investigating a real attack scenario inside my lab.  
+Using both my Mac M2 and Kali Linux VM, I performed coordinated SSH brute-force attempts against the Ubuntu Server. Each host tried several wrong passwords before one finally succeeded, simulating a full compromise.
+
+I confirmed that my **“Multiple Failed SSH Logins – Ubuntu”** alert in Splunk triggered in real time and captured the events from both attacker IPs.  
+Next, I built a new dashboard panel called **“SSH Brute-Force Incident Timeline”** to visualise the attack sequence from start to finish.
+
+The dashboard now includes:
+- **Pie Chart – Failed SSH Logins by Username:** shows which accounts were targeted most.  
+- **Table – SSH Brute-Force Incident Timeline:** displays each failed and successful login attempt with timestamps and source IPs, clearly showing the progression from repeated failures to a successful login.
+
+This lab reinforced how a SOC analyst can detect, validate, and analyse brute-force activity using Splunk.  
+Next, I’ll extend this workflow by capturing post-compromise activity (commands run after login) and mapping it to MITRE ATT&CK techniques for deeper incident analysis.
