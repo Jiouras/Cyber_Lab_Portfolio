@@ -95,3 +95,29 @@ The dashboard now includes:
 
 This lab reinforced how a SOC analyst can detect, validate, and analyse brute-force activity using Splunk.  
 Next, I’ll extend this workflow by capturing post-compromise activity (commands run after login) and mapping it to MITRE ATT&CK techniques for deeper incident analysis.
+
+
+---
+
+## Week 3 – Summary  
+### SSH Brute-Force Incident & Post-Compromise Analysis
+
+This week focused on completing a full attack-to-response workflow inside my lab.  
+Using both my Mac M2 and Kali Linux VMs, I launched SSH brute-force attempts against the Ubuntu target, intentionally creating multiple failed logins before a successful one.  
+
+Splunk detected these events through my **“Multiple Failed SSH Logins – Ubuntu”** alert, confirming real-time detection from `/var/log/auth.log`.  
+I then built the **SSH Brute-Force Incident Timeline** report and added it to my **Security Overview Dashboard**, showing the attack progression from repeated failures to a successful compromise.  
+
+Next, I analysed what happened after the breach.  
+Once logged in as `labuser`, I executed several reconnaissance and privilege-escalation commands (`whoami`, `hostname`, `sudo id`, etc.).  
+Splunk captured these activities and revealed that `labuser` had full, passwordless sudo privileges — meaning an attacker could instantly gain root access.  
+
+To visualise this, I created a new **Post-Compromise Sudo Events** panel and added a **MITRE ATT&CK Mapping** section summarising the observed techniques:  
+- **T1110 – Brute Force**  
+- **T1078 – Valid Accounts**  
+- **T1059 – Command-Line Execution**  
+- **T1069 – Permission Group Discovery**  
+- **T1548 – Abuse Elevation Control Mechanism**
+
+This lab tied everything together: detection, investigation, and post-compromise validation.  
+Next, I’ll move into forensic and persistence analysis to verify what traces or scheduled tasks remain after a compromise.
